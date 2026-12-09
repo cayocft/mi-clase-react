@@ -456,16 +456,19 @@ function PanelTemas({
       window.open(item.url, '_blank', 'noopener,noreferrer')
       return
     }
-    // se abre la pestaña dentro del tap para que el navegador móvil no
-    // la bloquee como popup; la URL llega después del fetch
-    const ventana = window.open('about:blank', '_blank')
+    // el backend fuerza Content-Disposition: attachment, así que un <a>
+    // temporal descarga en la misma pestaña sin abrir una en blanco
     const temaId = item.topic || tema?.id
     try {
       const { url } = await obtenerUrlItem(muro.id, temaId, item.id)
-      if (ventana) ventana.location.href = url
-      else window.open(url, '_blank', 'noopener,noreferrer')
+      const a = document.createElement('a')
+      a.href = url
+      a.download = item.name || ''
+      a.rel = 'noopener noreferrer'
+      document.body.appendChild(a)
+      a.click()
+      a.remove()
     } catch (e) {
-      ventana?.close()
       errorToast(e)
     }
   }

@@ -2,16 +2,18 @@
 
 // "128 KB", "3,4 MB" — null/undefined → cadena vacía
 export function tamanoLegible(bytes) {
-  if (bytes == null || Number.isNaN(bytes)) return ''
-  if (bytes < 1024) return `${bytes} B`
+  const n = Number(bytes)
+  if (bytes == null || Number.isNaN(n)) return ''
+  if (n < 1024) return `${n} B`
   const unidades = ['KB', 'MB', 'GB']
-  let valor = bytes / 1024
+  let valor = n / 1024
   let i = 0
   while (valor >= 1024 && i < unidades.length - 1) {
     valor /= 1024
     i++
   }
-  const redondeado = valor >= 100 ? Math.round(valor) : valor.toFixed(1)
+  const redondeado =
+    valor >= 100 ? String(Math.round(valor)) : valor.toFixed(1)
   return `${redondeado.replace('.', ',')} ${unidades[i]}`
 }
 
